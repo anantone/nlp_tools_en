@@ -2,7 +2,7 @@
 
 RSpec.describe NlpToolsEn do
   it 'loads the tools' do
-    expect([TokenizerEn, SentencesEn, TextnormEn]).to all(be_a(Module))
+    expect([TokenizerEn, SentencesEn, TextnormEn, StemmerEn]).to all(be_a(Module))
   end
 
   it 'leaves the choice of a phonemizer' do
@@ -12,12 +12,17 @@ RSpec.describe NlpToolsEn do
   it 'depends on the gems it loads' do
     spec = Gem::Specification.load(File.expand_path('../nlp_tools_en.gemspec', __dir__))
     expect(spec.runtime_dependencies.map(&:name))
-      .to eq(%w[phonemizer phonemizer_ffi sentences_en textnorm_en tokenizer_en])
+      .to eq(%w[phonemizer phonemizer_ffi sentences_en stemmer_en textnorm_en tokenizer_en])
   end
 
   it 'gives tokens that can be normalized' do
     tokens = TokenizerEn.tokenize('She doesn’t know.').map(&:text)
     expect(tokens).to eq(%w[She does n’t know .])
     expect(TextnormEn.normalize(tokens.first, lowercase: true)).to eq('she')
+  end
+
+  it 'gives tokens that can be stemmed' do
+    tokens = TokenizerEn.tokenize('The dogs were running.').map(&:text)
+    expect(StemmerEn.stem(tokens)).to eq(%w[the dog were run .])
   end
 end

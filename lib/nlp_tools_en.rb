@@ -3,10 +3,11 @@
 require 'tokenizer_en'
 require 'sentences_en'
 require 'textnorm_en'
+require 'stemmer_en'
 require_relative 'nlp_tools_en/version'
 
-# The NLP tools for English, loaded together: TokenizerEn, SentencesEn and
-# TextnormEn.
+# The NLP tools for English, loaded together: TokenizerEn, SentencesEn,
+# TextnormEn and StemmerEn.
 # This gem has no code of its own.
 #
 # The gem installs two phonemizers, phonemizer and phonemizer_ffi, and loads

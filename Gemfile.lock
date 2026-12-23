@@ -5,6 +5,11 @@ PATH
       tokenizer_en (~> 0.1)
 
 PATH
+  remote: ../stemmer_en
+  specs:
+    stemmer_en (0.1.0)
+
+PATH
   remote: ../textnorm_en
   specs:
     textnorm_en (0.1.0)
@@ -21,6 +26,7 @@ PATH
       phonemizer (~> 1.1)
       phonemizer_ffi (~> 1.1)
       sentences_en (~> 0.1)
+      stemmer_en (~> 0.1)
       textnorm_en (~> 0.1)
       tokenizer_en (~> 0.1)
 
@@ -106,6 +112,7 @@ DEPENDENCIES
   rspec (~> 3.13)
   rubocop (~> 1.93)
   sentences_en!
+  stemmer_en!
   textnorm_en!
   tokenizer_en!
   yard
@@ -142,6 +149,7 @@ CHECKSUMS
   rubocop-ast (1.54.0)
   ruby-progressbar (1.13.0)
   sentences_en (0.1.0)
+  stemmer_en (0.1.0)
   textnorm_en (0.1.0)
   tokenizer_en (0.1.0)
   tsort (0.2.0)

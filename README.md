@@ -8,6 +8,7 @@ Small NLP tools for English, installed together. This gem has no code of its own
 | tokenizer_en | `tokenizer_en` | Cuts a text into words, numbers and punctuation marks, each with its position; cuts contractions as the Penn Treebank does (`do` + `n’t`). | [codeberg.org/anantone/tokenizer_en](https://codeberg.org/anantone/tokenizer_en) |
 | sentences_en | `sentences_en` | Cuts a text into sentences, each with its position and its tokens; keeps `Mr.`, `p. 3` and `“Come!” he said` whole. | [codeberg.org/anantone/sentences_en](https://codeberg.org/anantone/sentences_en) |
 | textnorm_en | `textnorm_en` | Normalizes text: Unicode form, spaces, apostrophes, and on request lowercase, accents, punctuation. | [codeberg.org/anantone/textnorm_en](https://codeberg.org/anantone/textnorm_en) |
+| stemmer_en | `stemmer_en` | Gives the stem of words, following the Snowball algorithm (Porter2): `running` gives `run`, `connections` gives `connect`. | [codeberg.org/anantone/stemmer_en](https://codeberg.org/anantone/stemmer_en) |
 | phonemizer | `phonemize` | Gives the pronunciation in IPA, through the espeak-ng program (voice `en-us`). | [codeberg.org/anantone/phonemizer](https://codeberg.org/anantone/phonemizer) |
 | phonemizer_ffi | `phonemize_ffi` | The same, through the espeak-ng library: much faster on large batches. | [codeberg.org/anantone/phonemizer_ffi](https://codeberg.org/anantone/phonemizer_ffi) |
 
@@ -21,7 +22,7 @@ Installation
 gem install nlp_tools_en
 ```
 
-This installs the five gems and their commands. The phonemizers also need espeak-ng: its program for `phonemize`, its library for `phonemize_ffi`.
+This installs the six gems and their commands. The phonemizers also need espeak-ng: its program for `phonemize`, its library for `phonemize_ffi`.
 
 ```bash
 apt install espeak-ng          # Debian/Ubuntu, the program
@@ -39,6 +40,7 @@ Command line
 tokenizer_en "She doesn’t know."            # one token per line
 sentences_en "It rains. Too bad!"           # one sentence per line
 textnorm_en --lowercase "She  doesn’t know"
+stemmer_en running connections              # the stem of each word
 phonemize --language en-us "the friends"
 phonemize_ffi --language en-us "the friends"
 ```
@@ -50,7 +52,7 @@ In Ruby
 ----------------------------------------------------------------
 
 ```ruby
-require "nlp_tools_en"  # loads the tokenizer, the sentence splitter and the normalizer
+require "nlp_tools_en"  # loads the tokenizer, the sentence splitter, the normalizer and the stemmer
 require "phonemizer"    # or "phonemizer_ffi", for large batches: never both
 
 TokenizerEn.tokenize("She doesn’t know.").map(&:text)
@@ -62,13 +64,16 @@ SentencesEn.split("It rains. Too bad!").map(&:text)
 TextnormEn.normalize("She  doesn’t know", lowercase: true)
 # => "she doesn't know"
 
+StemmerEn.stem(%w[running connections])
+# => ["run", "connect"]
+
 Phonemizer.phonemize("the friends", language: "en-us")
 # => "ðə fɹɛndz"
 ```
 
 The two phonemizers have the same `Phonemizer.phonemize`, so the rest of the code does not change with the one you load. Both define the `Phonemizer` module, which is why this gem loads neither and only one can be required in a program.
 
-To keep positions in the original text, tokenize first, then normalize each token. Give the phonemizer whole phrases, not single tokens: the pronunciation of a word can depend on the next one.
+To keep positions in the original text, tokenize first, then normalize or stem each token. Give the phonemizer whole phrases, not single tokens: the pronunciation of a word can depend on the next one.
 
 
 Development
@@ -79,7 +84,7 @@ bundle install
 bundle exec rake              # specs + rubocop
 ```
 
-Until the tools are published on RubyGems, the Gemfile reads tokenizer_en, sentences_en and textnorm_en from the folders beside this one.
+Until the tools are published on RubyGems, the Gemfile reads tokenizer_en, sentences_en, textnorm_en and stemmer_en from the folders beside this one.
 
 
 License
