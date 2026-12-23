@@ -1,0 +1,5 @@
+--markup markdown
+--readme README.md
+--title "nlp_tools_en"
+--charset utf-8
+lib/**/*.rb

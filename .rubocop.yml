@@ -1,0 +1,21 @@
+AllCops:
+  TargetRubyVersion: 3.3
+  NewCops: disable
+  SuggestExtensions: false
+
+Style/StringLiterals:
+  EnforcedStyle: single_quotes
+
+# Specs are long describe blocks by nature, and a gemspec is one block.
+Metrics/BlockLength:
+  Exclude: ['spec/**/*', '*.gemspec']
+
+Metrics/MethodLength:
+  Max: 20
+Metrics/AbcSize:
+  Max: 25
+# cli_input picks among four sources of text.
+Metrics/CyclomaticComplexity:
+  Max: 8
+Metrics/PerceivedComplexity:
+  Max: 9

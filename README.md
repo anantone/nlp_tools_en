@@ -1,0 +1,83 @@
+nlp_tools_en
+============
+
+Small NLP tools for English, installed together. This gem has no code of its own: it depends on the tools below, each a gem with its own command, documentation and repository.
+
+| Tool | Command | What it does | Repository |
+|---|---|---|---|
+| tokenizer_en | `tokenizer_en` | Cuts a text into words, numbers and punctuation marks, each with its position; cuts contractions as the Penn Treebank does (`do` + `n’t`). | [codeberg.org/anantone/tokenizer_en](https://codeberg.org/anantone/tokenizer_en) |
+| textnorm_en | `textnorm_en` | Normalizes text: Unicode form, spaces, apostrophes, and on request lowercase, accents, punctuation. | [codeberg.org/anantone/textnorm_en](https://codeberg.org/anantone/textnorm_en) |
+| phonemizer | `phonemize` | Gives the pronunciation in IPA, through the espeak-ng program (voice `en-us`). | [codeberg.org/anantone/phonemizer](https://codeberg.org/anantone/phonemizer) |
+| phonemizer_ffi | `phonemize_ffi` | The same, through the espeak-ng library: much faster on large batches. | [codeberg.org/anantone/phonemizer_ffi](https://codeberg.org/anantone/phonemizer_ffi) |
+
+Each repository's README has the full rules, options and limits.
+
+
+Installation
+----------------------------------------------------------------
+
+```bash
+gem install nlp_tools_en
+```
+
+This installs the four gems and their commands. The phonemizers also need espeak-ng: its program for `phonemize`, its library for `phonemize_ffi`.
+
+```bash
+apt install espeak-ng          # Debian/Ubuntu, the program
+apt install libespeak-ng-dev   # Debian/Ubuntu, the library
+brew install espeak-ng         # macOS, both
+```
+
+The two phonemizers give the same output. `phonemize` starts the espeak-ng program once per word, which is fine for a few words; `phonemize_ffi` calls the library directly and is the one for large batches.
+
+
+Command line
+----------------------------------------------------------------
+
+```bash
+tokenizer_en "She doesn’t know."            # one token per line
+textnorm_en --lowercase "She  doesn’t know"
+phonemize --language en-us "the friends"
+phonemize_ffi --language en-us "the friends"
+```
+
+Each command has `--help`.
+
+
+In Ruby
+----------------------------------------------------------------
+
+```ruby
+require "nlp_tools_en"  # loads the tokenizer and the normalizer
+require "phonemizer"    # or "phonemizer_ffi", for large batches: never both
+
+TokenizerEn.tokenize("She doesn’t know.").map(&:text)
+# => ["She", "does", "n’t", "know", "."]
+
+TextnormEn.normalize("She  doesn’t know", lowercase: true)
+# => "she doesn't know"
+
+Phonemizer.phonemize("the friends", language: "en-us")
+# => "ðə fɹɛndz"
+```
+
+The two phonemizers have the same `Phonemizer.phonemize`, so the rest of the code does not change with the one you load. Both define the `Phonemizer` module, which is why this gem loads neither and only one can be required in a program.
+
+To keep positions in the original text, tokenize first, then normalize each token. Give the phonemizer whole phrases, not single tokens: the pronunciation of a word can depend on the next one.
+
+
+Development
+----------------------------------------------------------------
+
+```bash
+bundle install
+bundle exec rake              # specs + rubocop
+```
+
+Until the tools are published on RubyGems, the Gemfile reads tokenizer_en and textnorm_en from the folders beside this one.
+
+
+License
+----------------------------------------------------------------
+
+MIT
