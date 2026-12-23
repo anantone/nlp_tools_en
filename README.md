@@ -6,6 +6,7 @@ Small NLP tools for English, installed together. This gem has no code of its own
 | Tool | Command | What it does | Repository |
 |---|---|---|---|
 | tokenizer_en | `tokenizer_en` | Cuts a text into words, numbers and punctuation marks, each with its position; cuts contractions as the Penn Treebank does (`do` + `n’t`). | [codeberg.org/anantone/tokenizer_en](https://codeberg.org/anantone/tokenizer_en) |
+| sentences_en | `sentences_en` | Cuts a text into sentences, each with its position and its tokens; keeps `Mr.`, `p. 3` and `“Come!” he said` whole. | [codeberg.org/anantone/sentences_en](https://codeberg.org/anantone/sentences_en) |
 | textnorm_en | `textnorm_en` | Normalizes text: Unicode form, spaces, apostrophes, and on request lowercase, accents, punctuation. | [codeberg.org/anantone/textnorm_en](https://codeberg.org/anantone/textnorm_en) |
 | phonemizer | `phonemize` | Gives the pronunciation in IPA, through the espeak-ng program (voice `en-us`). | [codeberg.org/anantone/phonemizer](https://codeberg.org/anantone/phonemizer) |
 | phonemizer_ffi | `phonemize_ffi` | The same, through the espeak-ng library: much faster on large batches. | [codeberg.org/anantone/phonemizer_ffi](https://codeberg.org/anantone/phonemizer_ffi) |
@@ -20,7 +21,7 @@ Installation
 gem install nlp_tools_en
 ```
 
-This installs the four gems and their commands. The phonemizers also need espeak-ng: its program for `phonemize`, its library for `phonemize_ffi`.
+This installs the five gems and their commands. The phonemizers also need espeak-ng: its program for `phonemize`, its library for `phonemize_ffi`.
 
 ```bash
 apt install espeak-ng          # Debian/Ubuntu, the program
@@ -36,6 +37,7 @@ Command line
 
 ```bash
 tokenizer_en "She doesn’t know."            # one token per line
+sentences_en "It rains. Too bad!"           # one sentence per line
 textnorm_en --lowercase "She  doesn’t know"
 phonemize --language en-us "the friends"
 phonemize_ffi --language en-us "the friends"
@@ -48,11 +50,14 @@ In Ruby
 ----------------------------------------------------------------
 
 ```ruby
-require "nlp_tools_en"  # loads the tokenizer and the normalizer
+require "nlp_tools_en"  # loads the tokenizer, the sentence splitter and the normalizer
 require "phonemizer"    # or "phonemizer_ffi", for large batches: never both
 
 TokenizerEn.tokenize("She doesn’t know.").map(&:text)
 # => ["She", "does", "n’t", "know", "."]
+
+SentencesEn.split("It rains. Too bad!").map(&:text)
+# => ["It rains.", "Too bad!"]
 
 TextnormEn.normalize("She  doesn’t know", lowercase: true)
 # => "she doesn't know"
@@ -74,7 +79,7 @@ bundle install
 bundle exec rake              # specs + rubocop
 ```
 
-Until the tools are published on RubyGems, the Gemfile reads tokenizer_en and textnorm_en from the folders beside this one.
+Until the tools are published on RubyGems, the Gemfile reads tokenizer_en, sentences_en and textnorm_en from the folders beside this one.
 
 
 License
