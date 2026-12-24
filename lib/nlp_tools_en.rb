@@ -4,12 +4,13 @@ require 'tokenizer_en'
 require 'sentences_en'
 require 'textnorm_en'
 require 'stemmer_en'
+require 'lemmatizer_en'
 require 'stopwords_en'
 require 'termfreq_en'
 require_relative 'nlp_tools_en/version'
 
 # The NLP tools for English, loaded together: TokenizerEn, SentencesEn,
-# TextnormEn, StemmerEn, StopwordsEn and TermfreqEn.
+# TextnormEn, StemmerEn, LemmatizerEn, StopwordsEn and TermfreqEn.
 # This gem has no code of its own.
 #
 # The gem installs two phonemizers, phonemizer and phonemizer_ffi, and loads

@@ -1,4 +1,9 @@
 PATH
+  remote: ../lemmatizer_en
+  specs:
+    lemmatizer_en (0.1.0)
+
+PATH
   remote: ../sentences_en
   specs:
     sentences_en (0.1.0)
@@ -36,6 +41,7 @@ PATH
   remote: .
   specs:
     nlp_tools_en (0.1.0)
+      lemmatizer_en (~> 0.1)
       phonemizer (~> 1.1)
       phonemizer_ffi (~> 1.1)
       sentences_en (~> 0.1)
@@ -121,6 +127,7 @@ PLATFORMS
 
 DEPENDENCIES
   kramdown
+  lemmatizer_en!
   nlp_tools_en!
   rake
   rdoc
@@ -142,6 +149,7 @@ CHECKSUMS
   json (3.3.2)
   kramdown (2.6.1)
   language_server-protocol (3.17.0.6)
+  lemmatizer_en (0.1.0)
   lint_roller (1.1.0)
   logger (1.7.0)
   nlp_tools_en (0.1.0)

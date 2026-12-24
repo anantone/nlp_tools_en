@@ -9,6 +9,7 @@ Small NLP tools for English, installed together. This gem has no code of its own
 | sentences_en | `sentences_en` | Cuts a text into sentences, each with its position and its tokens; keeps `Mr.`, `p. 3` and `“Come!” he said` whole. | [codeberg.org/anantone/sentences_en](https://codeberg.org/anantone/sentences_en) |
 | textnorm_en | `textnorm_en` | Normalizes text: Unicode form, spaces, apostrophes, and on request lowercase, accents, punctuation. | [codeberg.org/anantone/textnorm_en](https://codeberg.org/anantone/textnorm_en) |
 | stemmer_en | `stemmer_en` | Gives the stem of words, following the Snowball algorithm (Porter2): `running` gives `run`, `connections` gives `connect`. | [codeberg.org/anantone/stemmer_en](https://codeberg.org/anantone/stemmer_en) |
+| lemmatizer_en | `lemmatizer_en` | Gives the lemma of words, their dictionary form, from WordNet: `children` gives `child`, `ran` gives `run`. | [codeberg.org/anantone/lemmatizer_en](https://codeberg.org/anantone/lemmatizer_en) |
 | stopwords_en | `stopwords_en` | Removes stop words (`the`, `of`, `is`…): a basic list taken from Snowball, an extended one on request. | [codeberg.org/anantone/stopwords_en](https://codeberg.org/anantone/stopwords_en) |
 | termfreq_en | `termfreq_en` | Counts the words of a text and gives the share of each, most frequent first; on request without stop words, or by stem. | [codeberg.org/anantone/termfreq_en](https://codeberg.org/anantone/termfreq_en) |
 | phonemizer | `phonemize` | Gives the pronunciation in IPA, through the espeak-ng program (voice `en-us`). | [codeberg.org/anantone/phonemizer](https://codeberg.org/anantone/phonemizer) |
@@ -24,7 +25,7 @@ Installation
 gem install nlp_tools_en
 ```
 
-This installs the eight gems and their commands. The phonemizers also need espeak-ng: its program for `phonemize`, its library for `phonemize_ffi`.
+This installs the nine gems and their commands. The phonemizers also need espeak-ng: its program for `phonemize`, its library for `phonemize_ffi`.
 
 ```bash
 apt install espeak-ng          # Debian/Ubuntu, the program
@@ -43,6 +44,7 @@ tokenizer_en "She doesn’t know."            # one token per line
 sentences_en "It rains. Too bad!"           # one sentence per line
 textnorm_en --lowercase "She  doesn’t know"
 stemmer_en running connections              # the stem of each word
+lemmatizer_en running children              # the lemma of each word
 stopwords_en "the cat is on the table"     # the text without its stop words
 termfreq_en --stopwords "The cat sleeps, the dog sleeps."  # each word, its count and its share
 phonemize --language en-us "the friends"
@@ -56,7 +58,7 @@ In Ruby
 ----------------------------------------------------------------
 
 ```ruby
-require "nlp_tools_en"  # loads the tokenizer, the sentence splitter, the normalizer, the stemmer, the stop words and the word counter
+require "nlp_tools_en"  # loads the tokenizer, the sentence splitter, the normalizer, the stemmer, the lemmatizer, the stop words and the word counter
 require "phonemizer"    # or "phonemizer_ffi", for large batches: never both
 
 TokenizerEn.tokenize("She doesn’t know.").map(&:text)
@@ -71,6 +73,9 @@ TextnormEn.normalize("She  doesn’t know", lowercase: true)
 StemmerEn.stem(%w[running connections])
 # => ["run", "connect"]
 
+LemmatizerEn.lemma(%w[running children])
+# => ["run", "child"]
+
 StopwordsEn.filter(%w[the cat is on the table])
 # => ["cat", "table"]
 
@@ -83,7 +88,7 @@ Phonemizer.phonemize("the friends", language: "en-us")
 
 The two phonemizers have the same `Phonemizer.phonemize`, so the rest of the code does not change with the one you load. Both define the `Phonemizer` module, which is why this gem loads neither and only one can be required in a program.
 
-To keep positions in the original text, tokenize first, then normalize or stem each token. Remove stop words before stemming: the lists hold whole words, not stems. `TermfreqEn.terms` does these steps in that order. Give the phonemizer whole phrases, not single tokens: the pronunciation of a word can depend on the next one.
+To keep positions in the original text, tokenize first, then normalize or stem each token. Remove stop words before stemming: the lists hold whole words, not stems. `TermfreqEn.terms` does these steps in that order. The stem and the lemma both serve to bring the forms of a word together: the stem is given by rules and is not always a word (`connect` for `connections`, but `universiti` for `university`), the lemma comes from a dictionary and is one (`child` for `children`). Give the phonemizer whole phrases, not single tokens: the pronunciation of a word can depend on the next one.
 
 
 Development
@@ -94,10 +99,10 @@ bundle install
 bundle exec rake              # specs + rubocop
 ```
 
-Until the tools are published on RubyGems, the Gemfile reads tokenizer_en, sentences_en, textnorm_en, stemmer_en, stopwords_en and termfreq_en from the folders beside this one.
+Until the tools are published on RubyGems, the Gemfile reads tokenizer_en, sentences_en, textnorm_en, stemmer_en, lemmatizer_en, stopwords_en and termfreq_en from the folders beside this one.
 
 
 License
 ----------------------------------------------------------------
 
-MIT
+MIT for this gem. Each tool has its own license, given in its repository; lemmatizer_en holds tables taken from WordNet, under WordNet's license.
