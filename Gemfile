@@ -7,5 +7,6 @@ gemspec
 # beside this one.
 gem 'sentences_en', path: '../sentences_en'
 gem 'stemmer_en', path: '../stemmer_en'
+gem 'stopwords_en', path: '../stopwords_en'
 gem 'textnorm_en', path: '../textnorm_en'
 gem 'tokenizer_en', path: '../tokenizer_en'
