@@ -23,7 +23,7 @@ PATH
   remote: ../tagger_en
   specs:
     tagger_en (0.1.0)
-      lemmatizer_en (~> 0.1)
+      lemmatizer_en (~> 0.1.0)
 
 PATH
   remote: ../termfreq_en
