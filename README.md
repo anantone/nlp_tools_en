@@ -13,6 +13,7 @@ Small NLP tools for English, installed together. This gem has no code of its own
 | tagger_en | `tagger_en` | Gives the part of speech of each word of a sentence (noun, verb, adjective…), from its neighbours: in "They saw the saw", a verb then a noun. | [codeberg.org/anantone/tagger_en](https://codeberg.org/anantone/tagger_en) |
 | stopwords_en | `stopwords_en` | Removes stop words (`the`, `of`, `is`…): a basic list taken from Snowball, an extended one on request. | [codeberg.org/anantone/stopwords_en](https://codeberg.org/anantone/stopwords_en) |
 | termfreq_en | `termfreq_en` | Counts the words of a text and gives the share of each, most frequent first; on request without stop words, or by stem. Also counts runs of words (n-grams) and finds the pairs of words that go together (collocations). | [codeberg.org/anantone/termfreq_en](https://codeberg.org/anantone/termfreq_en) |
+| concordance | `concordance` | Finds every use of a word or a phrase and shows each with the words around it, or where in the text the uses are. Works for any language that puts spaces between words. | [codeberg.org/anantone/concordance](https://codeberg.org/anantone/concordance) |
 | phonemizer | `phonemize` | Gives the pronunciation in IPA, through the espeak-ng program (voice `en-us`). | [codeberg.org/anantone/phonemizer](https://codeberg.org/anantone/phonemizer) |
 | phonemizer_ffi | `phonemize_ffi` | The same, through the espeak-ng library: much faster on large batches. | [codeberg.org/anantone/phonemizer_ffi](https://codeberg.org/anantone/phonemizer_ffi) |
 
@@ -26,7 +27,7 @@ Installation
 gem install nlp_tools_en
 ```
 
-This installs the ten gems and their commands. The phonemizers also need espeak-ng: its program for `phonemize`, its library for `phonemize_ffi`.
+This installs the eleven gems and their commands. The phonemizers also need espeak-ng: its program for `phonemize`, its library for `phonemize_ffi`.
 
 ```bash
 apt install espeak-ng          # Debian/Ubuntu, the program
@@ -51,6 +52,8 @@ stopwords_en "the cat is on the table"     # the text without its stop words
 termfreq_en --stopwords "The cat sleeps, the dog sleeps."  # each word, its count and its share
 termfreq_en --ngrams 3 --stopwords novel.txt  # the runs of three words
 termfreq_en --collocations novel.txt         # the pairs of words that go together, with a score
+concordance "dare say" novel.txt              # each use of the phrase, in its context
+concordance --plot Wickham novel.txt         # where in the text the uses are
 phonemize --language en-us "the friends"
 phonemize_ffi --language en-us "the friends"
 ```
@@ -62,7 +65,7 @@ In Ruby
 ----------------------------------------------------------------
 
 ```ruby
-require "nlp_tools_en"  # loads the tokenizer, the sentence splitter, the normalizer, the stemmer, the lemmatizer, the tagger, the stop words and the word counter
+require "nlp_tools_en"  # loads the tokenizer, the sentence splitter, the normalizer, the stemmer, the lemmatizer, the tagger, the stop words, the word counter and the concordancer
 require "phonemizer"    # or "phonemizer_ffi", for large batches: never both
 
 TokenizerEn.tokenize("She doesn’t know.").map(&:text)
@@ -95,6 +98,9 @@ TermfreqEn.count(TermfreqEn.terms("The cat sleeps, the dog sleeps.", stopwords: 
 
 TermfreqEn.ngrams("She drank a cup of tea", 3, stopwords: true)
 # => ["drank a cup", "cup of tea"]
+
+Concordance.find("The cat sleeps. A cat sees the dog.", "cat", width: 7).map { |use| [use.left, use.text, use.right] }
+# => [["The ", "cat", " sleeps"], ["eps. A ", "cat", " sees t"]]
 
 Phonemizer.phonemize("the friends", language: "en-us")
 # => "ðə fɹɛndz"

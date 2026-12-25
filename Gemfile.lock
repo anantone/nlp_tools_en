@@ -1,7 +1,8 @@
 PATH
   remote: .
   specs:
-    nlp_tools_en (0.1.0)
+    nlp_tools_en (0.2.0)
+      concordance (~> 0.1)
       lemmatizer_en (~> 0.1)
       phonemizer (~> 1.1)
       phonemizer_ffi (~> 1.1)
@@ -17,6 +18,7 @@ GEM
   remote: https://rubygems.org/
   specs:
     ast (2.4.3)
+    concordance (0.1.0)
     diff-lcs (1.6.2)
     erb (6.1.0)
     ffi (1.17.4)
@@ -85,7 +87,7 @@ GEM
       tokenizer_en (~> 0.1)
     stemmer_en (0.1.0)
     stopwords_en (0.1.0)
-    tagger_en (0.1.0)
+    tagger_en (0.1.1)
       lemmatizer_en (~> 0.1.0)
     termfreq_en (0.2.0)
       stemmer_en (~> 0.1)
@@ -113,6 +115,7 @@ DEPENDENCIES
 
 CHECKSUMS
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
+  concordance (0.1.0) sha256=96372e952def9f2691f3dbd57649fc5eadf9da48a31123336ecb58f6c6cff329
   diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
   erb (6.1.0) sha256=23b3069b7da84f36519eb4a18f40bb8e79b98efa9afacdaaf19e39eff350037b
   ffi (1.17.4) sha256=bcd1642e06f0d16fc9e09ac6d49c3a7298b9789bcb58127302f934e437d60acf
@@ -123,7 +126,7 @@ CHECKSUMS
   lemmatizer_en (0.1.0) sha256=e93c7b83857aed4400bf7ea01aa943192cc9a6a5eac1e25b32c2fa3e332faa2b
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
-  nlp_tools_en (0.1.0)
+  nlp_tools_en (0.2.0)
   parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
   phonemizer (1.1.0) sha256=a47a437310cff3b0df628b6ca1967d067807ddad572e9e22fbf13d32071521ae
@@ -148,7 +151,7 @@ CHECKSUMS
   sentences_en (0.1.0) sha256=29faa7f8207ef761484e707d860a527ea179e097685619c27518dc320bf2e746
   stemmer_en (0.1.0) sha256=262f19ba01b862d623eb686995a46a7afacb32e8dffd206753e6f4dfcfac61d9
   stopwords_en (0.1.0) sha256=8dd17902d951880a239ed8ee10c8b714ca149063aec38b23c9bfeba2276e5c97
-  tagger_en (0.1.0) sha256=b162dfee323f500ef465bb628e14322384ff5dead2d60c1072be21b81ff401f7
+  tagger_en (0.1.1) sha256=18aefb318d5d714098b64efbdb120afb84a4ba8168ccc652979801716816de62
   termfreq_en (0.2.0) sha256=8b5ee32d893a128efb37ef9f7645623f8f9f2f84b2950965de3c1d793e8d18e9
   textnorm_en (0.1.0) sha256=2d4899011b69aa7bb9decb84d33c3d92d30efed744d7ff1472bc889382d43c5c
   tokenizer_en (0.1.0) sha256=e9424b7c789f452eeec0cd194df271ec93d3e6a08b95173a549094d8df25fb60

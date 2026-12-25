@@ -10,9 +10,9 @@ Gem::Specification.new do |spec|
 
   spec.summary       = 'Small NLP tools for English, installed together'
   spec.description   = 'Installs a tokenizer, a sentence splitter, a text normalizer, a stemmer, a ' \
-                       'lemmatizer, a part-of-speech tagger, a stop word filter, a word counter and two ' \
-                       'phonemizers for English, each a small gem of its own with its command. This gem has no ' \
-                       'code of its own.'
+                       'lemmatizer, a part-of-speech tagger, a stop word filter, a word counter, a ' \
+                       'concordancer and two phonemizers for English, each a small gem of its own with its ' \
+                       'command. This gem has no code of its own.'
   spec.homepage      = 'https://codeberg.org/anantone/nlp_tools_en'
   spec.license       = 'MIT'
   spec.required_ruby_version = '>= 3.3'
@@ -26,6 +26,7 @@ Gem::Specification.new do |spec|
   spec.files         = Dir['lib/**/*.rb', 'README.md', 'LICENSE', 'CHANGELOG.md', '.yardopts']
   spec.require_paths = ['lib']
 
+  spec.add_dependency 'concordance', '~> 0.1'
   spec.add_dependency 'lemmatizer_en', '~> 0.1'
   spec.add_dependency 'phonemizer', '~> 1.1'
   spec.add_dependency 'phonemizer_ffi', '~> 1.1'
