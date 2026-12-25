@@ -33,7 +33,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'stemmer_en', '~> 0.1'
   spec.add_dependency 'stopwords_en', '~> 0.1'
   spec.add_dependency 'tagger_en', '~> 0.1'
-  spec.add_dependency 'termfreq_en', '~> 0.1'
+  spec.add_dependency 'termfreq_en', '~> 0.2'
   spec.add_dependency 'textnorm_en', '~> 0.1'
   spec.add_dependency 'tokenizer_en', '~> 0.1'
 
