@@ -100,6 +100,24 @@ The two phonemizers have the same `Phonemizer.phonemize`, so the rest of the cod
 To keep positions in the original text, tokenize first, then normalize or stem each token. Remove stop words before stemming: the lists hold whole words, not stems. `TermfreqEn.terms` does these steps in that order. The stem and the lemma both serve to bring the forms of a word together: the stem is given by rules and is not always a word (`connect` for `connections`, but `universiti` for `university`), the lemma comes from a dictionary and is one (`child` for `children`). Give the phonemizer whole phrases, not single tokens: the pronunciation of a word can depend on the next one.
 
 
+For poetry
+----------------------------------------------------------------
+
+None of these tools scans English verse. [prosodic](https://github.com/quadrismegistus/prosodic), by Ryan Heuser and others, does. It is a Python library, not a gem, and `nlp_tools_en` does not install it.
+
+| Tool | Language | What it does | Repository |
+|---|---|---|---|
+| prosodic | Python | Finds the stressed and unstressed syllables of each line, names the metre (iambic pentameter…) and the rhyme scheme; takes pronunciations from the CMU dictionary, and from espeak for the other words. | [github.com/quadrismegistus/prosodic](https://github.com/quadrismegistus/prosodic) |
+
+```bash
+pip install prosodic   # also needs espeak
+```
+
+It can be tried online, without installing anything, at [prosodic.app](https://prosodic.app).
+
+For French verse, there is a Ruby gem by the author of these tools, [scansion](https://github.com/anantone/scansion).
+
+
 Development
 ----------------------------------------------------------------
 
