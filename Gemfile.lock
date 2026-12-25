@@ -20,6 +20,12 @@ PATH
     stopwords_en (0.1.0)
 
 PATH
+  remote: ../tagger_en
+  specs:
+    tagger_en (0.1.0)
+      lemmatizer_en (~> 0.1)
+
+PATH
   remote: ../termfreq_en
   specs:
     termfreq_en (0.1.0)
@@ -47,6 +53,7 @@ PATH
       sentences_en (~> 0.1)
       stemmer_en (~> 0.1)
       stopwords_en (~> 0.1)
+      tagger_en (~> 0.1)
       termfreq_en (~> 0.1)
       textnorm_en (~> 0.1)
       tokenizer_en (~> 0.1)
@@ -136,6 +143,7 @@ DEPENDENCIES
   sentences_en!
   stemmer_en!
   stopwords_en!
+  tagger_en!
   termfreq_en!
   textnorm_en!
   tokenizer_en!
@@ -176,6 +184,7 @@ CHECKSUMS
   sentences_en (0.1.0)
   stemmer_en (0.1.0)
   stopwords_en (0.1.0)
+  tagger_en (0.1.0)
   termfreq_en (0.1.0)
   textnorm_en (0.1.0)
   tokenizer_en (0.1.0)
