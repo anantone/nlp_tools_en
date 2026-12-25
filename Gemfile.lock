@@ -1,49 +1,4 @@
 PATH
-  remote: ../lemmatizer_en
-  specs:
-    lemmatizer_en (0.1.0)
-
-PATH
-  remote: ../sentences_en
-  specs:
-    sentences_en (0.1.0)
-      tokenizer_en (~> 0.1)
-
-PATH
-  remote: ../stemmer_en
-  specs:
-    stemmer_en (0.1.0)
-
-PATH
-  remote: ../stopwords_en
-  specs:
-    stopwords_en (0.1.0)
-
-PATH
-  remote: ../tagger_en
-  specs:
-    tagger_en (0.1.0)
-      lemmatizer_en (~> 0.1.0)
-
-PATH
-  remote: ../termfreq_en
-  specs:
-    termfreq_en (0.1.0)
-      stemmer_en (~> 0.1)
-      stopwords_en (~> 0.1)
-      tokenizer_en (~> 0.1)
-
-PATH
-  remote: ../textnorm_en
-  specs:
-    textnorm_en (0.1.0)
-
-PATH
-  remote: ../tokenizer_en
-  specs:
-    tokenizer_en (0.1.0)
-
-PATH
   remote: .
   specs:
     nlp_tools_en (0.1.0)
@@ -64,11 +19,13 @@ GEM
     ast (2.4.3)
     diff-lcs (1.6.2)
     erb (6.1.0)
+    ffi (1.17.4)
     ffi (1.17.4-x86_64-linux-gnu)
     json (3.3.2)
     kramdown (2.6.1)
       rexml (>= 3.4.4)
     language_server-protocol (3.17.0.6)
+    lemmatizer_en (0.1.0)
     lint_roller (1.1.0)
     logger (1.7.0)
     parallel (2.3.0)
@@ -78,6 +35,7 @@ GEM
     phonemizer (1.1.0)
     phonemizer_ffi (1.1.0)
       ffi (~> 1.15)
+    prism (2.3.0)
     prism (2.3.0-x86_64-linux-gnu)
     racc (1.8.1)
     rainbow (3.1.1)
@@ -123,6 +81,18 @@ GEM
       prism (>= 1.7)
       racc
     ruby-progressbar (1.13.0)
+    sentences_en (0.1.0)
+      tokenizer_en (~> 0.1)
+    stemmer_en (0.1.0)
+    stopwords_en (0.1.0)
+    tagger_en (0.1.0)
+      lemmatizer_en (~> 0.1.0)
+    termfreq_en (0.1.0)
+      stemmer_en (~> 0.1)
+      stopwords_en (~> 0.1)
+      tokenizer_en (~> 0.1)
+    textnorm_en (0.1.0)
+    tokenizer_en (0.1.0)
     tsort (0.2.0)
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
@@ -134,64 +104,58 @@ PLATFORMS
 
 DEPENDENCIES
   kramdown
-  lemmatizer_en!
   nlp_tools_en!
   rake
   rdoc
   rspec (~> 3.13)
   rubocop (~> 1.93)
-  sentences_en!
-  stemmer_en!
-  stopwords_en!
-  tagger_en!
-  termfreq_en!
-  textnorm_en!
-  tokenizer_en!
   yard
 
 CHECKSUMS
-  ast (2.4.3)
-  diff-lcs (1.6.2)
-  erb (6.1.0)
-  ffi (1.17.4-x86_64-linux-gnu)
-  json (3.3.2)
-  kramdown (2.6.1)
-  language_server-protocol (3.17.0.6)
-  lemmatizer_en (0.1.0)
-  lint_roller (1.1.0)
-  logger (1.7.0)
+  ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
+  diff-lcs (1.6.2) sha256=9ae0d2cba7d4df3075fe8cd8602a8604993efc0dfa934cff568969efb1909962
+  erb (6.1.0) sha256=23b3069b7da84f36519eb4a18f40bb8e79b98efa9afacdaaf19e39eff350037b
+  ffi (1.17.4) sha256=bcd1642e06f0d16fc9e09ac6d49c3a7298b9789bcb58127302f934e437d60acf
+  ffi (1.17.4-x86_64-linux-gnu) sha256=9d3db14c2eae074b382fa9c083fe95aec6e0a1451da249eab096c34002bc752d
+  json (3.3.2) sha256=c0bb984ea82012f44b89384d10769b0898030c1068acc5f1cd1b4f2d7ff17759
+  kramdown (2.6.1) sha256=fbef3479b69c875aacb118dde77a40d6cc3a91e2c1d505a4c3f3f9e92d142641
+  language_server-protocol (3.17.0.6) sha256=5ef2c0c138f8267e1bc631d3328347d354f96724b0af22f2c79516120443b7f0
+  lemmatizer_en (0.1.0) sha256=e93c7b83857aed4400bf7ea01aa943192cc9a6a5eac1e25b32c2fa3e332faa2b
+  lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
+  logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
   nlp_tools_en (0.1.0)
-  parallel (2.3.0)
-  parser (3.3.14.0)
-  phonemizer (1.1.0)
-  phonemizer_ffi (1.1.0)
-  prism (2.3.0-x86_64-linux-gnu)
-  racc (1.8.1)
-  rainbow (3.1.1)
-  rake (13.4.2)
-  rbs (4.4.0)
-  rdoc (8.2.0)
-  regexp_parser (2.13.4)
-  rexml (3.5.2)
-  rspec (3.13.2)
-  rspec-core (3.13.7)
-  rspec-expectations (3.13.6)
-  rspec-mocks (3.13.9)
-  rspec-support (3.13.8)
-  rubocop (1.93.0)
-  rubocop-ast (1.54.0)
-  ruby-progressbar (1.13.0)
-  sentences_en (0.1.0)
-  stemmer_en (0.1.0)
-  stopwords_en (0.1.0)
-  tagger_en (0.1.0)
-  termfreq_en (0.1.0)
-  textnorm_en (0.1.0)
-  tokenizer_en (0.1.0)
-  tsort (0.2.0)
-  unicode-display_width (3.3.0)
-  unicode-emoji (4.3.0)
-  yard (0.9.47)
+  parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
+  parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
+  phonemizer (1.1.0) sha256=a47a437310cff3b0df628b6ca1967d067807ddad572e9e22fbf13d32071521ae
+  phonemizer_ffi (1.1.0) sha256=87fd52d4039a7c02aba62cde65c5ecf01dc18598e932876e6f1a991d03f088b1
+  prism (2.3.0) sha256=1a12f07cfc8627ae13036759d3b02347752badaadd596a2e98b88d12f38d3ad3
+  prism (2.3.0-x86_64-linux-gnu) sha256=c8773b11d91c60c8dd93d5933fe964cea754b0450dfa968456fa559bb8653839
+  racc (1.8.1) sha256=4a7f6929691dbec8b5209a0b373bc2614882b55fc5d2e447a21aaa691303d62f
+  rainbow (3.1.1) sha256=039491aa3a89f42efa1d6dec2fc4e62ede96eb6acd95e52f1ad581182b79bc6a
+  rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
+  rbs (4.4.0) sha256=4e33e5fb6735a0a0bae8acc726c34f0cc404c47dd0895ec27c0b317f59b5463a
+  rdoc (8.2.0) sha256=c5dd59a5bec8d5eb2fda9e1de9fa9613576039ee42eaf73d209e2fb6cc67d70c
+  regexp_parser (2.13.4) sha256=1d0547814f57e6f00946957bd0ca201bc42f42cfb08eee89df60998aedcd8a3b
+  rexml (3.5.2) sha256=29fd9a1f0562a45eb9c4244d814731bac8371e587d22bf4a10ba472222640d0a
+  rspec (3.13.2) sha256=206284a08ad798e61f86d7ca3e376718d52c0bc944626b2349266f239f820587
+  rspec-core (3.13.7) sha256=c64ff16d9788119805cbc6a3f4b6d87cc22417c2d25976a3330de136896b5469
+  rspec-expectations (3.13.6) sha256=bf538ca6d367ff5b0d85a87fdb5c0c6038f2cd1308a0eeba07476caa02d22f35
+  rspec-mocks (3.13.9) sha256=ea5c7ff3054a6098ca6039aacef80aec69d5a8a3ef80be8fc88337359b672a30
+  rspec-support (3.13.8) sha256=e4160030309b7e3e9d9863dfe720a35dfcc577162f5402cd68fc8c5258a0ffd6
+  rubocop (1.93.0) sha256=cb675628d17fe21dfab42f84848040ca2785c22ee4df41c888bfc404f3e74684
+  rubocop-ast (1.54.0) sha256=11f7cadec54e593e905b1bb78f2b28bdd4b8e13b34cb82fe49c876e3dd5008c1
+  ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
+  sentences_en (0.1.0) sha256=29faa7f8207ef761484e707d860a527ea179e097685619c27518dc320bf2e746
+  stemmer_en (0.1.0) sha256=262f19ba01b862d623eb686995a46a7afacb32e8dffd206753e6f4dfcfac61d9
+  stopwords_en (0.1.0) sha256=8dd17902d951880a239ed8ee10c8b714ca149063aec38b23c9bfeba2276e5c97
+  tagger_en (0.1.0) sha256=b162dfee323f500ef465bb628e14322384ff5dead2d60c1072be21b81ff401f7
+  termfreq_en (0.1.0) sha256=1c6d89c18cdce30de8b2a4bea2551bf9620c804810197e159c814103cea61f56
+  textnorm_en (0.1.0) sha256=2d4899011b69aa7bb9decb84d33c3d92d30efed744d7ff1472bc889382d43c5c
+  tokenizer_en (0.1.0) sha256=e9424b7c789f452eeec0cd194df271ec93d3e6a08b95173a549094d8df25fb60
+  tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f
+  unicode-display_width (3.3.0) sha256=4b7aa66a4b11db50f6f7e98411215cd0dd10eaecb665d36eec5bcacb3fa0b613
+  unicode-emoji (4.3.0) sha256=11c02fa73290378c066bb0562cd4c87d8e1b706fbbe0059ca12746a4244de8ce
+  yard (0.9.47) sha256=5da92c42b3846ba34185dc70c78d3be5396d2d62f59521b59674e65a1c33af1f
 
 BUNDLED WITH
   4.1.4

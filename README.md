@@ -108,8 +108,6 @@ bundle install
 bundle exec rake              # specs + rubocop
 ```
 
-Until the tools are published on RubyGems, the Gemfile reads tokenizer_en, sentences_en, textnorm_en, stemmer_en, lemmatizer_en, tagger_en, stopwords_en and termfreq_en from the folders beside this one.
-
 
 License
 ----------------------------------------------------------------
